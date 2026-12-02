@@ -124,10 +124,12 @@ def predict_twp90(
         else:
             prediction = model.predict(frame)
             raw = prediction[0]
+            
             if hasattr(raw, "__len__") and not isinstance(raw, (str, bytes)):
                 value = float(raw[1]) if len(raw) > 1 else float(raw[0])
             else:
                 value = float(raw)
+    
     except Exception:
         MODEL_FAILURES.labels(task="twp90").inc()
         raise
